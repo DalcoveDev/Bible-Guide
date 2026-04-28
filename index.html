@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scripture Guide — Find Guidance from God's Word</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --navy: #091413;
+    --navy-mid: #285A48;
+    --navy-light: #408A71;
+    --gold: #B0E4CC;
+    --gold-light: #B0E4CC;
+    --gold-pale: #E8F7F3;
+    --cream: #F5FFFE;
+    --white: #ffffff;
+    --earth: #285A48;
+    --earth-light: #408A71;
+    --text-dark: #091413;
+    --text-mid: #285A48;
+    --text-light: #408A71;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── SCREEN READER TEXT ─────────────────── */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  /* ── NAVBAR ─────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    background: rgba(9, 20, 19, 0.98);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 70px;
+    border-bottom: 2px solid rgba(176, 228, 204, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  nav:hover {
+    border-bottom-color: rgba(176, 228, 204, 0.4);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo:hover {
+    transform: scale(1.05);
+    color: var(--white);
+  }
+
+  .nav-logo span { color: var(--white); font-weight: 300; }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    position: relative;
+    padding-bottom: 4px;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover::after {
+    width: 100%;
+  }
+
+  .nav-links a:hover {
+    color: var(--gold-light);
+  }
+
+  /* ── HERO ────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 55%, #1e2d50 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 5% 60px;
+    text-align: center;
+  }
+
+  #hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="dots" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(176,228,204,0.05)"/></pattern></defs><rect width="1200" height="600" fill="url(%23dots)"/></svg>');
+    pointer-events: none;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(ellipse, rgba(176, 228, 204, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-cross {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 3px;
+    height: 500px;
+    background: linear-gradient(to bottom, transparent, rgba(176, 228, 204, 0.25), transparent);
+    pointer-events: none;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .hero-cross::after {
+    content: '';
+    position: absolute;
+    top: 28%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 280px;
+    height: 3px;
+    background: linear-gradient(to right, transparent, rgba(176, 228, 204, 0.25), transparent);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(176, 228, 204, 0.4);
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.18;
+    max-width: 720px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+
+  .hero-title em {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.65);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  .search-box {
+    display: flex;
+    gap: 0;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(176, 228, 204, 0.4);
+    border-radius: 50px;
+    overflow: hidden;
+    max-width: 520px;
+    width: 100%;
+    animation: fadeUp 1s 0.3s ease both;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .search-box:focus-within {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(176, 228, 204, 0.15);
+  }
+
+  .search-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 14px 22px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    color: var(--white);
+  }
+
+  .search-box input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .search-box button {
+    background: linear-gradient(135deg, var(--gold), var(--earth));
+    border: none;
+    cursor: pointer;
+    padding: 12px 28px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    transition: all 0.3s ease;
+    border-radius: 0 50px 50px 0;
+    box-shadow: 0 4px 15px rgba(176, 228, 204, 0.2);
+  }
+
+  .search-box button:hover {
+    transform: translateX(2px);
+    box-shadow: 0 8px 25px rgba(176, 228, 204, 0.35);
+  }
+
+  .search-box button:active {
+    transform: scale(0.98);
+  }
+
+  .hint-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 18px;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+
+  .hint-tag {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    padding: 5px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .hint-tag:hover {
+    background: rgba(176, 228, 204, 0.12);
+    border-color: rgba(176, 228, 204, 0.4);
+    color: var(--gold-light);
+  }
+
+  /* scroll arrow */
+  .scroll-arrow {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 1.4rem;
+    animation: bounce 2s infinite;
+  }
+
+  /* ── LOADING STATE ──────────────────────── */
+  .loading-spinner {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    gap: 20px;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .loading-spinner.active {
+    display: flex;
+  }
+
+  .spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(176, 228, 204, 0.3);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .loading-spinner p {
+    color: var(--text-mid);
+    font-style: italic;
+  }
+
+  /* ── SCRIPTURE RESULTS ───────────────────── */
+  #results {
+    display: none;
+    background: linear-gradient(135deg, #f5fffe 0%, #e8f7f3 100%);
+    padding: 70px 5%;
+    text-align: center;
+  }
+
+  #results.visible {
+    display: block;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .results-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--earth);
+    margin-bottom: 10px;
+  }
+
+  .results-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 48px;
+  }
+
+  .results-heading span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .verse-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── VERSE CARD WITH IMAGE ─────────────── */
+  .verse-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 0;
+    text-align: left;
+    box-shadow: 0 4px 24px rgba(13, 34, 64, 0.08);
+    border-top: none;
+    transition: all 0.3s ease;
+    animation: fadeUp 0.6s ease both;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .verse-card-image {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, #B0E4CC 0%, #408A71 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: rgba(255, 255, 255, 0.2);
+    transition: all 0.4s ease;
+  }
+
+  .verse-card-content {
+    padding: 28px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .verse-quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 8px;
+    opacity: 0.6;
+  }
+
+  .verse-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--text-dark);
+    line-height: 1.7;
+    margin-bottom: 14px;
+    flex: 1;
+  }
+
+  .verse-meta {
+    border-top: 1px solid rgba(176, 228, 204, 0.3);
+    padding-top: 14px;
+    margin-bottom: 12px;
+  }
+
+  .verse-ref {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .verse-note {
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+    opacity: 0.85;
+  }
+
+  /* ── VERSE CARD ACTIONS ────────────────── */
+  .verse-card-actions {
+    display: flex;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(176, 228, 204, 0.2);
+    margin-top: auto;
+  }
+
+  .share-btn,
+  .bookmark-btn {
+    background: rgba(176, 228, 204, 0.1);
+    border: 1px solid rgba(176, 228, 204, 0.3);
+    color: var(--gold);
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: all 0.3s ease;
+    flex: 1;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .share-btn:hover,
+  .bookmark-btn:hover {
+    background: rgba(176, 228, 204, 0.2);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .share-btn:active,
+  .bookmark-btn:active {
+    transform: scale(0.95);
+  }
+
+  .bookmark-btn.bookmarked {
+    background: rgba(176, 228, 204, 0.3);
+    border-color: var(--gold);
+    color: var(--navy);
+  }
+
+  .verse-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 48px rgba(176, 228, 204, 0.2);
+  }
+
+  .verse-card:hover .verse-card-image {
+    transform: scale(1.05);
+  }
+
+  /* ── FEELINGS CARDS ──────────────────────── */
+  #feelings {
+    padding: 90px 5%;
+    background: linear-gradient(160deg, rgba(9, 20, 19, 0.95) 0%, rgba(40, 90, 72, 0.92) 100%),
+      url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80') center/cover;
+    background-attachment: fixed;
+    background-blend-mode: overlay;
+    text-align: center;
+  }
+
+  .section-eyebrow {
+    font-size: 0.73rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .section-sub {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.5);
+    max-width: 460px;
+    margin: 0 auto 50px;
+    line-height: 1.7;
+  }
+
+  .feeling-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .feeling-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(176, 228, 204, 0.2);
+    border-radius: 14px;
+    padding: 28px 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feeling-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 0;
+    background: linear-gradient(to top, rgba(176, 228, 204, 0.08), transparent);
+    transition: height 0.4s;
+  }
+
+  .feeling-card:hover::before {
+    height: 100%;
+  }
+
+  .feeling-card:hover {
+    border-color: rgba(176, 228, 204, 0.55);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  .feeling-icon {
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+    color: var(--gold-light);
+    transition: transform 0.3s;
+  }
+
+  .feeling-card:hover .feeling-icon {
+    transform: scale(1.15);
+  }
+
+  .feeling-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .feeling-desc {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.4);
+    line-height: 1.5;
+  }
+
+  /* ── DAILY VERSE ─────────────────────────── */
+  #daily {
+    padding: 90px 5%;
+    background: linear-gradient(135deg, rgba(232, 247, 243, 0.98) 0%, rgba(245, 255, 254, 0.98) 100%),
+      url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80') center/cover;
+    background-attachment: fixed;
+    background-blend-mode: soft-light;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #daily::before {
+    content: '✝';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 18rem;
+    color: rgba(176, 228, 204, 0.07);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .daily-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .daily-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+  }
+
+  .daily-verse {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--navy);
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .daily-ref {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--earth);
+    margin-bottom: 22px;
+  }
+
+  .daily-reflection {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    font-style: italic;
+    border-left: 2px solid var(--gold);
+    padding-left: 20px;
+    text-align: left;
+  }
+
+  /* ── HOW IT WORKS ────────────────────────── */
+  #guide {
+    padding: 90px 5%;
+    background: linear-gradient(180deg, #ffffff 0%, #f5fffe 100%),
+      url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80') center/cover;
+    background-attachment: fixed;
+    background-blend-mode: lighten;
+    text-align: center;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .step-card {
+    padding: 36px 24px;
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: var(--gold-pale);
+    line-height: 1;
+    margin-bottom: -8px;
+  }
+
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .step-desc {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  .step-icon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+    color: var(--gold);
+  }
+
+  /* ── PRAYER FORM ─────────────────────────── */
+  #prayer {
+    padding: 90px 5%;
+    background: linear-gradient(160deg, rgba(9, 20, 19, 0.96) 0%, rgba(10, 30, 58, 0.96) 100%),
+      url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80') center/cover;
+    background-attachment: fixed;
+    background-blend-mode: overlay;
+    text-align: center;
+  }
+
+  .prayer-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .prayer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 40px;
+    text-align: left;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 6px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(176, 228, 204, 0.2);
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.92rem;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    resize: vertical;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(176, 228, 204, 0.12);
+  }
+
+  .submit-btn {
+    align-self: flex-start;
+    background: linear-gradient(135deg, var(--gold), var(--earth));
+    border: none;
+    cursor: pointer;
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(176, 228, 204, 0.2);
+  }
+
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(176, 228, 204, 0.35);
+  }
+
+  .submit-btn:active {
+    transform: scale(0.97);
+  }
+
+  .form-success {
+    display: none;
+    background: rgba(176, 228, 204, 0.12);
+    border: 1px solid rgba(176, 228, 204, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    color: var(--gold-light);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    text-align: center;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  /* ── FOOTER ──────────────────────────────── */
+  footer {
+    background: rgba(9, 20, 19, 0.98);
+    padding: 48px 5% 28px;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    font-weight: 500;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.6rem;
+  }
+
+  .footer-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover {
+    color: var(--gold-light);
+  }
+
+  .footer-credit {
+    max-width: 1100px;
+    margin: 20px auto 0;
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.2);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .footer-content {
+    max-width: 1100px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    padding: 0 20px;
+  }
+
+  .footer-section h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+  }
+
+  .footer-section p {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .footer-section ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .footer-section li {
+    margin-bottom: 8px;
+  }
+
+  .footer-section a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+  }
+
+  .footer-section a:hover {
+    color: var(--gold-light);
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .footer-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: var(--gold-light);
+    font-size: 1.1rem;
+    transition: all 0.3s;
+  }
+
+  .footer-social a:hover {
+    background: var(--gold);
+    color: var(--navy);
+    transform: translateY(-2px);
+  }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 40px auto 0;
+    padding: 24px 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    text-align: center;
+  }
+
+  .footer-copyright {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.3);
+    margin: 12px 0;
+  }
+
+  .footer-legal {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.2);
+  }
+
+  .footer-legal a {
+    color: rgba(255, 255, 255, 0.3);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-legal a:hover {
+    color: var(--gold-light);
+  }
+
+  /* ── DIVIDER ─────────────────────────────── */
+  .gold-divider {
+    width: 48px;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), var(--earth));
+    margin: 0 auto 18px;
+    border-radius: 2px;
+  }
+
+  /* ── ANIMATIONS ──────────────────────────── */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes bounce {
+    0%, 100% {
+      transform: translateX(-50%) translateY(0);
+    }
+    50% {
+      transform: translateX(-50%) translateY(8px);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-15px);
+    }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE ──────────────────────────────── */
+  @media (max-width: 640px) {
+    .nav-links {
+      display: none;
+    }
+
+    nav {
+      height: 60px;
+      padding: 0 4%;
+    }
+
+    .feeling-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .footer-links {
+      flex-wrap: wrap;
+    }
+
+    .submit-btn {
+      width: 100%;
+      text-align: center;
+    }
+
+    .verse-card-actions {
+      flex-direction: column;
+    }
+
+    .share-btn,
+    .bookmark-btn {
+      flex: 1;
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════ -->
+<nav aria-label="Main navigation">
+  <div class="nav-logo" onclick="document.getElementById('hero').scrollIntoView({ behavior: 'smooth' }); return false;" tabindex="0" role="button">
+    Scripture<span>Guide</span>
+  </div>
+  <ul class="nav-links" role="menubar">
+    <li role="presentation">
+      <a href="#hero" role="menuitem" aria-label="Go to home section">
+        Home
+      </a>
+    </li>
+    <li role="presentation">
+      <a href="#feelings" role="menuitem" aria-label="Go to scriptures section">
+        Scriptures
+      </a>
+    </li>
+    <li role="presentation">
+      <a href="#daily" role="menuitem" aria-label="Go to daily verse section">
+        Daily Verse
+      </a>
+    </li>
+    <li role="presentation">
+      <a href="#prayer" role="menuitem" aria-label="Go to contact section">
+        Contact
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-cross" aria-hidden="true"></div>
+  <div class="hero-tag">✦ God's Word for Every Season of Life ✦</div>
+  <h1 class="hero-title">Find <em>Guidance</em> from<br>God's Word</h1>
+  <p class="hero-sub">Discover Bible verses based on what you are feeling or experiencing right now. Let Scripture speak to your heart.</p>
+  <div class="search-box" role="search">
+    <label for="searchInput" class="sr-only">Search for scripture</label>
+    <input 
+      type="text" 
+      id="searchInput" 
+      placeholder="I am feeling… sad, anxious, grateful…"
+      aria-label="Search scriptures by emotion or feeling"
+      aria-describedby="search-hint"
+    />
+    <button onclick="findScripture()" aria-label="Find scripture based on your input">
+      <i class="fas fa-search" aria-hidden="true"></i> Find Scripture
+    </button>
+  </div>
+  <div class="hint-tags">
+    <span class="hint-tag" onclick="searchFor('anxious')" role="button" tabindex="0" aria-label="Search for scriptures about feeling anxious">
+      <i class="fas fa-wind" aria-hidden="true"></i> Anxious
+    </span>
+    <span class="hint-tag" onclick="searchFor('sad')" role="button" tabindex="0" aria-label="Search for scriptures about feeling sad">
+      <i class="fas fa-cloud-rain" aria-hidden="true"></i> Sad
+    </span>
+    <span class="hint-tag" onclick="searchFor('confused')" role="button" tabindex="0" aria-label="Search for scriptures about feeling confused">
+      <i class="fas fa-question" aria-hidden="true"></i> Confused
+    </span>
+    <span class="hint-tag" onclick="searchFor('grateful')" role="button" tabindex="0" aria-label="Search for scriptures about feeling grateful">
+      <i class="fas fa-hands-praying" aria-hidden="true"></i> Grateful
+    </span>
+    <span class="hint-tag" onclick="searchFor('afraid')" role="button" tabindex="0" aria-label="Search for scriptures about feeling afraid">
+      <i class="fas fa-shield" aria-hidden="true"></i> Afraid
+    </span>
+    <span class="hint-tag" onclick="searchFor('strength')" role="button" tabindex="0" aria-label="Search for scriptures about needing strength">
+      <i class="fas fa-dumbbell" aria-hidden="true"></i> Need Strength
+    </span>
+  </div>
+  <div class="scroll-arrow" aria-hidden="true">
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ══ SCRIPTURE RESULTS ════════════════════════════════ -->
+<section id="results">
+  <p class="results-label">
+    <i class="fas fa-bookmark" aria-hidden="true"></i> Scripture for You
+  </p>
+  <h2 class="results-heading">Verses for: <span id="resultKeyword">—</span></h2>
+  <div class="loading-spinner" id="loading" role="status" aria-live="polite">
+    <div class="spinner"></div>
+    <p>Finding scripture for you...</p>
+  </div>
+  <div class="verse-cards" id="verseCards" role="region" aria-live="polite" aria-label="Search results"></div>
+</section>
+
+<!-- ══ FEELINGS / SITUATIONS ═══════════════════════════ -->
+<section id="feelings">
+  <p class="section-eyebrow reveal">
+    <i class="fas fa-heart" aria-hidden="true"></i> Explore by Category
+  </p>
+  <h2 class="section-title reveal">What Are You Going Through?</h2>
+  <p class="section-sub reveal">Choose a situation that speaks to your heart and let the Word of God meet you there.</p>
+  <div class="feeling-grid">
+    <div class="feeling-card reveal" onclick="searchFor('anxiety')" role="button" tabindex="0" aria-label="Search for scriptures about anxiety and fear">
+      <div class="feeling-icon" aria-hidden="true">
+        <i class="fas fa-dove"></i>
+      </div>
+      <div class="feeling-name">Anxiety &amp; Fear</div>
+      <div class="feeling-desc">When worry overwhelms your mind and heart</div>
+    </div>
+    <div class="feeling-card reveal" onclick="searchFor('sadness')" role="button" tabindex="0" aria-label="Search for scriptures about depression and sadness">
+      <div class="feeling-icon" aria-hidden="true">
+        <i class="fas fa-cloud-rain"></i>
+      </div>
+      <div class="feeling-name">Depression &amp; Sadness</div>
+      <div class="feeling-desc">When darkness feels heavy and hope feels far</div>
+    </div>
+    <div class="feeling-card reveal" onclick="searchFor('grateful')" role="button" tabindex="0" aria-label="Search for scriptures about joy and gratitude">
+      <div class="feeling-icon" aria-hidden="true">
+        <i class="fas fa-sun"></i>
+      </div>
+      <div class="feeling-name">Joy &amp; Gratitude</div>
+      <div class="feeling-desc">Celebrating God's goodness and blessings</div>
+    </div>
+    <div class="feeling-card reveal" onclick="searchFor('guidance')" role="button" tabindex="0" aria-label="Search for scriptures about guidance and decisions">
+      <div class="feeling-icon" aria-hidden="true">
+        <i class="fas fa-compass"></i>
+      </div>
+      <div class="feeling-name">Guidance &amp; Decisions</div>
+      <div class="feeling-desc">Seeking wisdom for a crossroad in life</div>
+    </div>
+    <div class="feeling-card reveal" onclick="searchFor('strength')" role="button" tabindex="0" aria-label="Search for scriptures about strength in hard times">
+      <div class="feeling-icon" aria-hidden="true">
+        <i class="fas fa-mountain"></i>
+      </div>
+      <div class="feeling-name">Strength in Hard Times</div>
+      <div class="feeling-desc">Finding courage when life feels impossible</div>
+    </div>
+    <div class="feeling-card reveal" onclick="searchFor('lonely')" role="button" tabindex="0" aria-label="Search for scriptures about loneliness">
+      <div class="feeling-icon" aria-hidden="true">
+        <i class="fas fa-heart"></i>
+      </div>
+      <div class="feeling-name">Loneliness</div>
+      <div class="feeling-desc">When you feel forgotten or unseen by others</div>
+    </div>
+    <div class="feeling-card reveal" onclick="searchFor('forgiveness')" role="button" tabindex="0" aria-label="Search for scriptures about forgiveness">
+      <div class="feeling-icon" aria-hidden="true">
+        <i class="fas fa-candle"></i>
+      </div>
+      <div class="feeling-name">Forgiveness</div>
+      <div class="feeling-desc">Letting go, healing, and receiving grace</div>
+    </div>
+    <div class="feeling-card reveal" onclick="searchFor('faith')" role="button" tabindex="0" aria-label="Search for scriptures about faith and trust">
+      <div class="feeling-icon" aria-hidden="true">
+        <i class="fas fa-cross"></i>
+      </div>
+      <div class="feeling-name">Faith &amp; Trust</div>
+      <div class="feeling-desc">Anchoring your trust in God's faithfulness</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DAILY VERSE ══════════════════════════════════════ -->
+<section id="daily">
+  <div class="daily-inner reveal">
+    <div class="section-eyebrow" style="color:var(--earth);">
+      <i class="fas fa-calendar-day" aria-hidden="true"></i> Daily Blessing
+    </div>
+    <h2 class="section-title" style="color:var(--navy);">Verse of the Day</h2>
+    <div class="gold-divider" aria-hidden="true"></div>
+    <br>
+    <div class="daily-badge">
+      <i class="fas fa-star" aria-hidden="true"></i> Today's Scripture
+    </div>
+    <p class="daily-verse" id="dailyVerse">"For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you, plans to give you hope and a future."</p>
+    <p class="daily-ref" id="dailyRef">— Jeremiah 29:11</p>
+    <p class="daily-reflection" id="dailyReflection">Whatever season you find yourself in today, remember that God's purposes for your life are good. He has not forgotten you. Lean into His presence with trust and allow His peace to fill the spaces where worry has dwelt.</p>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ═════════════════════════════════════ -->
+<section id="guide">
+  <p class="section-eyebrow reveal" style="color:var(--earth);">
+    <i class="fas fa-tasks" aria-hidden="true"></i> Using This Platform
+  </p>
+  <h2 class="section-title reveal" style="color:var(--navy);">How to Find Your Scripture</h2>
+  <p class="section-sub reveal" style="color:var(--text-mid);">Simple steps to let God's Word guide and comfort you.</p>
+  <div class="gold-divider reveal" aria-hidden="true"></div>
+  <br>
+  <div class="steps-grid">
+    <div class="step-card reveal">
+      <div class="step-icon" aria-hidden="true">
+        <i class="fas fa-hands-praying"></i>
+      </div>
+      <div class="step-num">01</div>
+      <div class="step-title">Begin with Prayer</div>
+      <p class="step-desc">Take a moment to quiet your heart. Ask the Holy Spirit to speak to you through His Word before you begin your search.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-icon" aria-hidden="true">
+        <i class="fas fa-pen-fancy"></i>
+      </div>
+      <div class="step-num">02</div>
+      <div class="step-title">Describe Your Heart</div>
+      <p class="step-desc">Type what you are feeling — even one word is enough. Or browse our feeling categories to find what resonates.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-icon" aria-hidden="true">
+        <i class="fas fa-book-open"></i>
+      </div>
+      <div class="step-num">03</div>
+      <div class="step-title">Receive the Word</div>
+      <p class="step-desc">Carefully read each verse. Let the Scripture settle in your spirit. Don't rush — let God speak at His pace.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-icon" aria-hidden="true">
+        <i class="fas fa-heart"></i>
+      </div>
+      <div class="step-num">04</div>
+      <div class="step-title">Meditate &amp; Reflect</div>
+      <p class="step-desc">Choose one verse to carry with you throughout your day. Write it down. Return to it whenever you need His peace.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRAYER REQUEST ═══════════════════════════════════ -->
+<section id="prayer">
+  <div class="prayer-inner">
+    <p class="section-eyebrow reveal">
+      <i class="fas fa-envelope" aria-hidden="true"></i> Submit a Request
+    </p>
+    <h2 class="section-title reveal">Share Your Prayer Request</h2>
+    <div class="gold-divider reveal" aria-hidden="true"></div>
+    <p class="section-sub reveal" style="margin-bottom:0;">"Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God." — Philippians 4:6</p>
+    <form class="prayer-form reveal" onsubmit="submitPrayer(event)" novalidate>
+      <div class="form-group">
+        <label for="prayerName">
+          <i class="fas fa-user" aria-hidden="true"></i> Your Name
+        </label>
+        <input type="text" id="prayerName" placeholder="e.g. Emmanuel" required aria-required="true" />
+      </div>
+      <div class="form-group">
+        <label for="prayerEmail">
+          <i class="fas fa-envelope" aria-hidden="true"></i> Email Address
+        </label>
+        <input type="email" id="prayerEmail" placeholder="your@email.com" aria-required="false" />
+      </div>
+      <div class="form-group">
+        <label for="prayerMessage">
+          <i class="fas fa-comments" aria-hidden="true"></i> Your Message or Prayer Request
+        </label>
+        <textarea id="prayerMessage" rows="5" placeholder="Share what is on your heart… God hears every word." required aria-required="true"></textarea>
+      </div>
+      <button type="submit" class="submit-btn" aria-label="Submit your prayer request">
+        <i class="fas fa-paper-plane" aria-hidden="true"></i> Submit Prayer Request
+      </button>
+    </form>
+    <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+      "The Lord is near to all who call on Him." (Psalm 145:18)<br><br>
+    <div class="footer-logo">
+       ScriptureGuide
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="#hero">
+         Home
+      </a>
+      <a href="#feelings">
+         Scriptures
+      </a>
+      <a href="#daily">
+         Daily Verse
+      </a>
+      <a href="#guide">
+         About
+      </a>
+      <a href="#prayer">
+        Contact
+      </a>
+    </nav>
+  </div>
+  
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>About ScriptureGuide</h3>
+      <p>Your daily companion for finding comfort, guidance, and wisdom from God's Word. We're here to help you connect with Scripture that speaks to your heart.</p>
+    </div>
+    
+    <div class="footer-section">
+      <h3>Quick Resources</h3>
+      <ul>
+        <li><a href="#feelings">Browse by Emotion</a></li>
+        <li><a href="#daily">Today's Verse</a></li>
+        <li><a href="#guide">How to Use</a></li>
+        <li><a href="#prayer">Prayer Support</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-section">
+      <h3>Stay Connected</h3>
+      <p>Join our community for daily encouragement and Scripture-based inspiration.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook">
+          <i class="fab fa-facebook"></i>
+        </a>
+        <a href="#" aria-label="Twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="#" aria-label="YouTube">
+          <i class="fab fa-youtube"></i>
+        </a>
+      </div>
+    </div>
+    
+    <div class="footer-section">
+      <h3>Contact Us</h3>
+      <p>Have questions or prayer requests? We're here to support you on your faith journey.</p>
+      <p><strong>Email:</strong> <a href="mailto:contact@scriptureguide.org">contact@scriptureguide.org</a></p>
+      <p><strong>Prayer Line:</strong> Available 24/7 through our prayer form</p>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    <p class="footer-credit">Inspired by the Holy Bible · "Thy word is a lamp unto my feet, and a light unto my path." — Psalm 119:105</p>
+    <p class="footer-copyright">&copy; 2024 ScriptureGuide. All rights reserved. Made with faith and love.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a> · 
+      <a href="#">Terms of Service</a> · 
+      <a href="#">Faith Statement</a>
+    </div>
+  </div>
+</footer>
+
+<!-- UPDATE THE JAVASCRIPT SECTION - IMAGE MAPPING WITH YOUR ACTUAL FILES -->
+
+<script>
+// ── LOCAL IMAGE PATHS FROM YOUR FOLDER ──────────────────
+const localImagePaths = {
+  anxiety: [
+    './johnpaperinbible.jpg',
+    './paperswritenonthewordofgod.avif',
+    './The-place-of-doctrine-and-Jesus-in-Christian-faith.jpg'
+  ],
+  fear: [
+    './sunset cross jesus.400w.tn.jpg',
+    './three-crosses-stand-on-a-hill-sunset-sky-background-religious-symbol-good-friday-easter-sunday-the-crucifixion-of-jesus-christian-faith-concept-worship-place-photo.jpeg',
+    './pngtree-jesus-the-way-to-the-fahter-sepia-page-faith-photo-image_3829781.jpg'
+  ],
+  sad: [
+    './pngtree-jesus-the-way-to-the-fahter-sepia-page-faith-photo-image_3829781.jpg',
+    './The-place-of-doctrine-and-Jesus-in-Christian-faith.jpg',
+    './paperswritenonthewordofgod.avif'
+  ],
+  sadness: [
+    './The-place-of-doctrine-and-Jesus-in-Christian-faith.jpg',
+    './johnpaperinbible.jpg',
+    './pngtree-jesus-the-way-to-the-fahter-sepia-page-faith-photo-image_3829781.jpg'
+  ],
+  depression: [
+    './sunset cross jesus.400w.tn.jpg',
+    './three-crosses-stand-on-a-hill-sunset-sky-background-religious-symbol-good-friday-easter-sunday-the-crucifixion-of-jesus-christian-faith-concept-worship-place-photo.jpeg',
+    './paperswritenonthewordofgod.avif'
+  ],
+  grateful: [
+    './pexels-brett-jordan-4654195-1024x768.jpg',
+    './johnpaperinbible.jpg',
+    './paperswritenonthewordofgod.avif'
+  ],
+  guidance: [
+    './The-place-of-doctrine-and-Jesus-in-Christian-faith.jpg',
+    './johnpaperinbible.jpg',
+    './pngtree-jesus-the-way-to-the-fahter-sepia-page-faith-photo-image_3829781.jpg'
+  ],
+  strength: [
+    './three-crosses-stand-on-a-hill-sunset-sky-background-religious-symbol-good-friday-easter-sunday-the-crucifixion-of-jesus-christian-faith-concept-worship-place-photo.jpeg',
+    './sunset cross jesus.400w.tn.jpg',
+    './paperswritenonthewordofgod.avif'
+  ],
+  lonely: [
+    './johnpaperinbible.jpg',
+    './paperswritenonthewordofgod.avif',
+    './The-place-of-doctrine-and-Jesus-in-Christian-faith.jpg'
+  ],
+  forgiveness: [
+    './pngtree-jesus-the-way-to-the-fahter-sepia-page-faith-photo-image_3829781.jpg',
+    './sunset cross jesus.400w.tn.jpg',
+    './three-crosses-stand-on-a-hill-sunset-sky-background-religious-symbol-good-friday-easter-sunday-the-crucifixion-of-jesus-christian-faith-concept-worship-place-photo.jpeg'
+  ],
+  faith: [
+    './three-crosses-stand-on-a-hill-sunset-sky-background-religious-symbol-good-friday-easter-sunday-the-crucifixion-of-jesus-christian-faith-concept-worship-place-photo.jpeg',
+    './pngtree-jesus-the-way-to-the-fahter-sepia-page-faith-photo-image_3829781.jpg',
+    './johnpaperinbible.jpg'
+  ],
+  confused: [
+    './The-place-of-doctrine-and-Jesus-in-Christian-faith.jpg',
+    './paperswritenonthewordofgod.avif',
+    './johnpaperinbible.jpg'
+  ],
+  hope: [
+    './sunset cross jesus.400w.tn.jpg',
+    './pexels-brett-jordan-4654195-1024x768.jpg',
+    './pngtree-jesus-the-way-to-the-fahter-sepia-page-faith-photo-image_3829781.jpg'
+  ],
+  tired: [
+    './paperswritenonthewordofgod.avif',
+    './johnpaperinbible.jpg',
+    './The-place-of-doctrine-and-Jesus-in-Christian-faith.jpg'
+  ],
+  worried: [
+    './johnpaperinbible.jpg',
+    './paperswritenonthewordofgod.avif',
+    './The-place-of-doctrine-and-Jesus-in-Christian-faith.jpg'
+  ],
+  angry: [
+    './pngtree-jesus-the-way-to-the-fahter-sepia-page-faith-photo-image_3829781.jpg',
+    './The-place-of-doctrine-and-Jesus-in-Christian-faith.jpg',
+    './paperswritenonthewordofgod.avif'
+  ]
+};
+
+// ── FALLBACK ONLINE IMAGES IF LOCAL NOT FOUND ────────────
+const fallbackImages = {
+  anxiety: [
+    'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&q=80',
+    'https://images.unsplash.com/photo-1507371341519-ef1eb3746eb6?w=400&q=80',
+    'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe3e?w=400&q=80'
+  ],
+  fear: [
+    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80',
+    'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400&q=80',
+    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80'
+  ],
+  sad: [
+    'https://images.unsplash.com/photo-1511379938547-c1f69b13d835?w=400&q=80',
+    'https://images.unsplash.com/photo-1505228395891-9a51e7e86e81?w=400&q=80',
+    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80'
+  ],
+  sadness: [
+    'https://images.unsplash.com/photo-1511379938547-c1f69b13d835?w=400&q=80',
+    'https://images.unsplash.com/photo-1505228395891-9a51e7e86e81?w=400&q=80',
+    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80'
+  ],
+  depression: [
+    'https://images.unsplash.com/photo-1511379938547-c1f69b13d835?w=400&q=80',
+    'https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=400&q=80',
+    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80'
+  ],
+  grateful: [
+    'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe3e?w=400&q=80',
+    'https://images.unsplash.com/photo-1495567720989-cebdbdd97913?w=400&q=80',
+    'https://images.unsplash.com/photo-1501426614471-b8efdc241d4a?w=400&q=80'
+  ],
+  guidance: [
+    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80',
+    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80',
+    'https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=400&q=80'
+  ],
+  strength: [
+    'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&q=80',
+    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80',
+    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80'
+  ],
+  lonely: [
+    'https://images.unsplash.com/photo-1511379938547-c1f69b13d835?w=400&q=80',
+    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80',
+    'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe3e?w=400&q=80'
+  ],
+  forgiveness: [
+    'https://images.unsplash.com/photo-1495567720989-cebdbdd97913?w=400&q=80',
+    'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&q=80',
+    'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe3e?w=400&q=80'
+  ],
+  faith: [
+    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80',
+    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80',
+    'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&q=80'
+  ],
+  confused: [
+    'https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=400&q=80',
+    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80',
+    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80'
+  ],
+  hope: [
+    'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe3e?w=400&q=80',
+    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80',
+    'https://images.unsplash.com/photo-1495567720989-cebdbdd97913?w=400&q=80'
+  ],
+  tired: [
+    'https://images.unsplash.com/photo-1511379938547-c1f69b13d835?w=400&q=80',
+    'https://images.unsplash.com/photo-1505228395891-9a51e7e86e81?w=400&q=80'
+  ],
+  worried: [
+    'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&q=80',
+    'https://images.unsplash.com/photo-1507371341519-ef1eb3746eb6?w=400&q=80'
+  ],
+  angry: [
+    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80',
+    'https://images.unsplash.com/photo-1495567720989-cebdbdd97913?w=400&q=80'
+  ]
+};
+
+// ── GET IMAGE WITH FALLBACK ────────────────────────────
+function getImagePath(category, index) {
+  const images = localImagePaths[category] || localImagePaths['faith'];
+  const imagePath = images[index % images.length];
+  const fallbackPath = (fallbackImages[category] || fallbackImages['faith'])[index % 3];
+  
+  // Return both local and fallback
+  return { local: imagePath, fallback: fallbackPath };
+}
+
+// ── SCRIPTURE DATABASE ──────────────────────────────────
+const scriptureDB = {
+  anxiety: [
+    { text: "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God, which transcends all understanding, will guard your hearts and your minds in Christ Jesus.", ref: "Philippians 4:6–7", note: "Anxiety loses its grip when we choose prayer over worry. God's peace is not conditional on your circumstances — it surpasses human understanding and stands guard over your innermost being." },
+    { text: "Cast all your anxiety on him because he cares for you.", ref: "1 Peter 5:7", note: "You were never meant to carry your worries alone. God does not just tolerate your burdens — He actively invites you to place every one of them in His hands, because He genuinely cares for you." },
+    { text: "When anxiety was great within me, your consolation brought me joy.", ref: "Psalm 94:19", note: "Even the Psalmists knew overwhelming anxiety. This verse reminds us that God's comfort meets us right in the middle of our distress — not after it passes." }
+  ],
+  fear: [
+    { text: "Fear not, for I am with you; be not dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand.", ref: "Isaiah 41:10", note: "This is God's direct command accompanied by His direct promise. Fear is met not with mere comfort, but with the assurance of divine presence, strength, and support." },
+    { text: "The Lord is my light and my salvation — whom shall I fear? The Lord is the stronghold of my life — of whom shall I be afraid?", ref: "Psalm 27:1", note: "When God is your stronghold, fear no longer has a foundation to stand on. Let this truth replace every fearful thought today." },
+    { text: "For God has not given us a spirit of fear, but of power, love, and a sound mind.", ref: "2 Timothy 1:7", note: "Fear does not come from God. His Spirit equips you with courage, love, and clarity of mind — claim this gift freely today." }
+  ],
+  sad: [
+    { text: "He heals the brokenhearted and binds up their wounds.", ref: "Psalm 147:3", note: "God is not distant from your pain. He is a Healer, and He comes close to the brokenhearted with tender care. Your wounds are seen, and they are being tended to." },
+    { text: "The Lord is close to the brokenhearted and saves those who are crushed in spirit.", ref: "Psalm 34:18", note: "When you feel most broken, God draws nearest. Your sadness does not drive Him away — it draws Him closer to you." },
+    { text: "Weeping may stay for the night, but rejoicing comes in the morning.", ref: "Psalm 30:5", note: "Your current season of sorrow is not permanent. Dawn always follows the darkest night. Hold on — morning is coming." }
+  ],
+  sadness: [
+    { text: "He heals the brokenhearted and binds up their wounds.", ref: "Psalm 147:3", note: "God is a Healer, and He comes close to the brokenhearted with tender care. Your wounds are seen and being tended to." },
+    { text: "The Lord is close to the brokenhearted and saves those who are crushed in spirit.", ref: "Psalm 34:18", note: "When you feel most broken, God draws nearest. Your sadness does not drive Him away — it draws Him closer." },
+    { text: "Weeping may stay for the night, but rejoicing comes in the morning.", ref: "Psalm 30:5", note: "Your current season of sorrow is not permanent. Hold on — morning is coming." }
+  ],
+  depression: [
+    { text: "Why, my soul, are you downcast? Why so disturbed within me? Put your hope in God, for I will yet praise him, my Savior and my God.", ref: "Psalm 42:11", note: "Even in the depths of despair, we can choose to reorient our soul toward God. Hope is not a feeling — it is a decision to trust a faithful God." },
+    { text: "Come to me, all you who are weary and burdened, and I will give you rest.", ref: "Matthew 11:28", note: "Jesus does not shame those who are exhausted by life. He personally invites you to bring your weariness directly to Him, and He promises rest." },
+    { text: "I waited patiently for the Lord; he turned to me and heard my cry.", ref: "Psalm 40:1", note: "God always hears. He may not answer in our timing, but He is never silent and never indifferent to your cry." }
+  ],
+  grateful: [
+    { text: "Give thanks to the Lord, for he is good; his love endures forever.", ref: "Psalm 107:1", note: "Gratitude is an act of faith. Acknowledging God's goodness invites more awareness of His blessings and anchors our hearts in what truly lasts." },
+    { text: "Every good and perfect gift is from above, coming down from the Father of the heavenly lights.", ref: "James 1:17", note: "Every beautiful thing in your life — your relationships, your talents, your health — trace back to a generous God. Let your heart overflow with thanks today." },
+    { text: "Rejoice always, pray continually, give thanks in all circumstances; for this is God's will for you in Christ Jesus.", ref: "1 Thessalonians 5:16–18", note: "Thanksgiving is not reserved for good seasons. It is a posture of trust that says: 'God is still good, even here.'" }
+  ],
+  guidance: [
+    { text: "Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight.", ref: "Proverbs 3:5–6", note: "God's navigation system is better than our own. Surrender the outcome, and trust that He who sees the whole picture will direct your steps wisely." },
+    { text: "Your word is a lamp for my feet, a light on my path.", ref: "Psalm 119:105", note: "You may not see the full road ahead — but God's Word gives you enough light for the next step. That is all you need right now." },
+    { text: "If any of you lacks wisdom, you should ask God, who gives generously to all without finding fault, and it will be given to you.", ref: "James 1:5", note: "God does not withhold wisdom from those who sincerely ask. Come boldly to Him with your decision, and expect His generous response." }
+  ],
+  strength: [
+    { text: "I can do all this through him who gives me strength.", ref: "Philippians 4:13", note: "This verse is not a blank promise for any personal ambition — it is the testimony of a man who found contentment and power in every circumstance through Christ. His strength is yours today." },
+    { text: "He gives strength to the weary and increases the power of the weak.", ref: "Isaiah 40:29", note: "God specializes in empowering the depleted. When you have nothing left, He steps in with supernatural strength to carry you forward." },
+    { text: "But those who hope in the Lord will renew their strength. They will soar on wings like eagles.", ref: "Isaiah 40:31", note: "Waiting on God is not passive — it is actively placing your hope in Him. The reward is a renewal that goes far beyond human energy." }
+  ],
+  lonely: [
+    { text: "Never will I leave you; never will I forsake you.", ref: "Hebrews 13:5", note: "God makes an absolute promise here. No matter how alone you feel, you are never abandoned. His presence is not conditional on your performance or feelings." },
+    { text: "God sets the lonely in families.", ref: "Psalm 68:6", note: "God sees your loneliness and He actively works to bring connection. You are not meant to walk alone — He is preparing a place of belonging for you." },
+    { text: "The Lord himself goes before you and will be with you; he will never leave you nor forsake you.", ref: "Deuteronomy 31:8", note: "Before you face any new challenge or walk into any unknown territory, God has already gone ahead of you. You are never the first through the door." }
+  ],
+  forgiveness: [
+    { text: "If we confess our sins, he is faithful and just and will forgive us our sins and purify us from all unrighteousness.", ref: "1 John 1:9", note: "Forgiveness is not earned — it is received. God's faithfulness means He always keeps this promise. Come honestly before Him and receive the cleansing He freely offers." },
+    { text: "As far as the east is from the west, so far has he removed our transgressions from us.", ref: "Psalm 103:12", note: "East and west never meet. That is the measure of how completely God removes your sins when forgiven. They are not simply hidden — they are gone." },
+    { text: "Be kind and compassionate to one another, forgiving each other, just as in Christ God forgave you.", ref: "Ephesians 4:32", note: "We forgive others not from our own strength, but from the overflow of having been forgiven. Let God's grace toward you become grace toward those who hurt you." }
+  ],
+  faith: [
+    { text: "Now faith is confidence in what we hope for and assurance about what we do not see.", ref: "Hebrews 11:1", note: "Faith does not require proof before it trusts. It is the courageous choice to believe in God's goodness even when your circumstances seem to tell a different story." },
+    { text: "For we live by faith, not by sight.", ref: "2 Corinthians 5:7", note: "The Christian life is not driven by what is visible, but by what is promised. Choose today to walk by what God has said rather than what your eyes can see." },
+    { text: "Jesus replied, 'What is impossible with man is possible with God.'", ref: "Luke 18:27", note: "When every human solution has been exhausted, God's possibilities are just beginning. Place your impossible situation into His hands today." }
+  ],
+  confused: [
+    { text: "Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight.", ref: "Proverbs 3:5–6", note: "Confusion is an invitation to surrender our need to understand everything. God's wisdom is greater than our reasoning — trust Him with what you cannot figure out." },
+    { text: "For God is not a God of confusion but of peace.", ref: "1 Corinthians 14:33", note: "Confusion does not come from God. When your mind is in turmoil, invite His peace and His clarity to replace the disorder within." },
+    { text: "If any of you lacks wisdom, you should ask God, who gives generously to all without finding fault, and it will be given to you.", ref: "James 1:5", note: "When the way forward is unclear, ask God for wisdom. He gives it without judgment and without hesitation to all who sincerely seek it." }
+  ],
+  hope: [
+    { text: "For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you, plans to give you hope and a future.", ref: "Jeremiah 29:11", note: "God's intentions toward you are good. Even in a season of waiting or uncertainty, His plan is being woven together with hope as the destination." },
+    { text: "May the God of hope fill you with all joy and peace as you trust in him, so that you may overflow with hope by the power of the Holy Spirit.", ref: "Romans 15:13", note: "Hope is not generated by positive thinking — it overflows from a life trusting in God. Ask Him to fill you with His supernatural peace today." },
+    { text: "But those who hope in the Lord will renew their strength.", ref: "Isaiah 40:31", note: "Placing your hope in God is never wasted. He faithfully renews those who wait on Him." }
+  ],
+  tired: [
+    { text: "Come to me, all you who are weary and burdened, and I will give you rest.", ref: "Matthew 11:28", note: "Jesus personally invites the exhausted. Bring your weariness to Him — not to be judged, but to be rested and renewed." },
+    { text: "He gives strength to the weary and increases the power of the weak.", ref: "Isaiah 40:29", note: "God is not frustrated by your exhaustion. He is ready to exchange your weakness for His strength. Receive it freely today." }
+  ],
+  worried: [
+    { text: "Cast all your anxiety on him because he cares for you.", ref: "1 Peter 5:7", note: "Every worry, no matter how small, is worth bringing to God. He actively cares about what concerns you." },
+    { text: "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God.", ref: "Philippians 4:6", note: "The antidote to worry is not willpower — it is prayer. Exchange your anxiety for God's inexplicable peace today." }
+  ],
+  angry: [
+    { text: "In your anger do not sin: Do not let the sun go down while you are still angry, and do not give the devil a foothold.", ref: "Ephesians 4:26–27", note: "Anger itself is not sin, but what we do with it can be. Deal with it quickly, honestly, and before God — do not let it take root overnight." },
+    { text: "The Lord is compassionate and gracious, slow to anger, abounding in love.", ref: "Psalm 103:8", note: "God's own character is patient and full of love. In moments of anger, ask Him to cultivate that same patience within you." }
+  ]
+};
+
+// Daily verse rotation (based on day of year)
+const dailyVerses = [
+  { verse: '"For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you, plans to give you hope and a future."', ref: "Jeremiah 29:11", reflection: "Whatever season you find yourself in today, God's purposes for your life are good. He has not forgotten you. Lean into His presence with trust and allow His peace to fill the spaces where worry has dwelt." },
+  { verse: '"The Lord is my shepherd, I lack nothing. He makes me lie down in green pastures, he leads me beside quiet waters, he refreshes my soul."', ref: "Psalm 23:1–3", reflection: "God is not merely aware of your needs — He actively shepherds you. He leads you to places of rest and renewal. Let Him guide you to stillness today." },
+  { verse: '"Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go."', ref: "Joshua 1:9", reflection: "Courage is not the absence of fear — it is choosing to move forward because God is with you. Whatever faces you today, He goes before you." },
+  { verse: '"The Lord bless you and keep you; the Lord make his face shine on you and be gracious to you; the Lord turn his face toward you and give you peace."', ref: "Numbers 6:24–26", reflection: "This ancient blessing, spoken over God's people for millennia, is still spoken over you today. You are seen. You are kept. You are loved." },
+  { verse: '"But seek first his kingdom and his righteousness, and all these things will be given to you as well."', ref: "Matthew 6:33", reflection: "When we put God first, He takes care of the rest. This is not a formula — it is an invitation to trust a Father who provides generously for His children." },
+  { verse: '"I have been crucified with Christ and I no longer live, but Christ lives in me."', ref: "Galatians 2:20", reflection: "Your identity is not defined by your past, your failures, or others' opinions of you. Christ lives in you — that is your truest, deepest identity." },
+  { verse: '"Delight yourself in the Lord and he will give you the desires of your heart."', ref: "Psalm 37:4", reflection: "When your greatest delight is in God Himself, your desires are transformed to align with His beautiful purposes. Draw near to Him today." }
+];
+
+// Bookmarks storage
+let bookmarks = JSON.parse(localStorage.getItem('scriptureBookmarks') || '[]');
+let searchHistory = JSON.parse(localStorage.getItem('scriptureSearchHistory') || '[]');
+
+function setDailyVerse() {
+  const day = Math.floor(Date.now() / 86400000) % dailyVerses.length;
+  const dv = dailyVerses[day];
+  document.getElementById('dailyVerse').textContent = dv.verse;
+  document.getElementById('dailyRef').textContent = '— ' + dv.ref;
+  document.getElementById('dailyReflection').textContent = dv.reflection;
+}
+
+// ── SCRIPTURE FINDER ────────────────────────────────────
+function findScripture() {
+  const input = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (!input) {
+    alert('Please enter what you\'re feeling');
+    return;
+  }
+
+  // Show loading state
+  const loading = document.getElementById('loading');
+  const verseCards = document.getElementById('verseCards');
+  loading.classList.add('active');
+  verseCards.innerHTML = '';
+
+  // Update search history
+  updateSearchHistory(input);
+
+  // Simulate API call delay
+  setTimeout(() => {
+    let matchedKey = null;
+    const keywordMap = {
+      anxiety: ['anxi', 'anxious', 'anxiet', 'nervous', 'worry', 'worried', 'panic', 'stress', 'stressed'],
+      fear: ['fear', 'afraid', 'scared', 'terrif', 'fright', 'dread'],
+      sad: ['sad', 'unhapp', 'hurt', 'heartbro', 'cry', 'cri', 'griev'],
+      sadness: ['sadness', 'sorrow', 'mourn'],
+      depression: ['depress', 'hopeless', 'despair', 'dark', 'empty', 'numb', 'low'],
+      grateful: ['grateful', 'gratitude', 'thankful', 'thank', 'bless', 'joy', 'happy', 'happiness', 'celebr'],
+      guidance: ['guid', 'direct', 'decis', 'confus', 'lost', 'which way', 'path', 'choice', 'dilemma'],
+      strength: ['strength', 'strong', 'weak', 'tired', 'exhaust', 'can\'t', 'cant', 'give up', 'worn'],
+      lonely: ['lone', 'alone', 'abandon', 'isolat', 'left out', 'friendless', 'nobody'],
+      forgiveness: ['forgiv', 'guilt', 'ashamed', 'shame', 'repent', 'sin', 'regret', 'sorry', 'mistake'],
+      faith: ['faith', 'doubt', 'trust', 'believe', 'belief', 'uncertain'],
+      confused: ['confus', 'unclear', 'don\'t know', 'dont know', 'unsure', 'lost', 'overwhelm'],
+      hope: ['hope', 'hopeless', 'future', 'tomorrow', 'better', 'wait', 'waiting'],
+      tired: ['tired', 'exhaust', 'weary', 'burnout', 'burn out', 'rest', 'sleep', 'fatigue'],
+      worried: ['worry', 'worri', 'nervous', 'scared'],
+      angry: ['angr', 'anger', 'furious', 'mad', 'rage', 'resent', 'bitter']
+    };
+
+    for (const [key, keywords] of Object.entries(keywordMap)) {
+      if (keywords.some(kw => input.includes(kw))) {
+        matchedKey = key;
+        break;
+      }
+    }
+
+    if (!matchedKey && scriptureDB[input]) matchedKey = input;
+
+    if (!matchedKey) {
+      for (const k of Object.keys(scriptureDB)) {
+        if (input.includes(k) || k.includes(input)) {
+          matchedKey = k;
+          break;
+        }
+      }
+    }
+
+    if (!matchedKey) matchedKey = 'faith';
+
+    loading.classList.remove('active');
+    displayResults(matchedKey, input);
+  }, 300);
+}
+
+function searchFor(keyword) {
+  document.getElementById('searchInput').value = keyword;
+  findScripture();
+  document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function displayResults(key, userInput) {
+  const verses = scriptureDB[key] || scriptureDB['faith'];
+  const display = userInput || key;
+  document.getElementById('resultKeyword').textContent = '"' + display + '"';
+
+  const cards = document.getElementById('verseCards');
+  cards.innerHTML = '';
+  verses.forEach((v, i) => {
+    const card = document.createElement('div');
+    card.className = 'verse-card';
+    card.style.animationDelay = (i * 0.12) + 's';
+
+    const verseId = key + '-' + i;
+    const isBookmarked = bookmarks.includes(verseId);
+    
+    // Get image paths (local with fallback)
+    const imagePaths = getImagePath(key, i);
+
+    card.innerHTML = `
+      <div class="verse-card-image" style="background-image: url('${imagePaths.local}'), url('${imagePaths.fallback}'); background-size: cover; background-position: center; background-blend-mode: overlay;">
+      </div>
+      <div class="verse-card-content">
+        <div class="verse-quote-mark">"</div>
+        <p class="verse-text">${v.text}</p>
+        <div class="verse-meta">
+          <p class="verse-ref">— ${v.ref}</p>
+          <p class="verse-note">${v.note}</p>
+        </div>
+        <div class="verse-card-actions">
+          <button class="share-btn" onclick="shareVerse('${v.text.replace(/'/g, "\\'")}', '${v.ref}')" aria-label="Share this verse">
+            <i class="fas fa-share-alt"></i> Share
+          </button>
+          <button class="bookmark-btn ${isBookmarked ? 'bookmarked' : ''}" onclick="toggleBookmark('${verseId}', this)" aria-label="Save this verse">
+            <i class="fas fa-bookmark"></i> Save
+          </button>
+        </div>
+      </div>
+    `;
+    cards.appendChild(card);
+  });
+
+  const section = document.getElementById('results');
+  section.style.display = 'block';
+  section.classList.add('visible');
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── BOOKMARK FUNCTIONALITY ─────────────────────────────
+function toggleBookmark(verseId, element) {
+  const index = bookmarks.indexOf(verseId);
+  if (index === -1) {
+    bookmarks.push(verseId);
+    element.classList.add('bookmarked');
+  } else {
+    bookmarks.splice(index, 1);
+    element.classList.remove('bookmarked');
+  }
+  localStorage.setItem('scriptureBookmarks', JSON.stringify(bookmarks));
+}
+
+// ── SHARE FUNCTIONALITY ────────────────────────────────
+function shareVerse(text, ref) {
+  const shareText = `${text}\n\n— ${ref}\n\nFound on Scripture Guide`;
+
+  if (navigator.share) {
+    navigator.share({
+      title: 'Scripture Guide',
+      text: shareText
+    }).catch(err => console.log('Error sharing:', err));
+  } else {
+    // Fallback: Copy to clipboard
+    navigator.clipboard.writeText(shareText).then(() => {
+      alert('Verse copied to clipboard!');
+    });
+  }
+}
+
+// ── SEARCH HISTORY ─────────────────────────────────────
+function updateSearchHistory(query) {
+  searchHistory = [query, ...searchHistory.filter(q => q !== query)].slice(0, 5);
+  localStorage.setItem('scriptureSearchHistory', JSON.stringify(searchHistory));
+}
+
+// ── KEYBOARD SUPPORT ───────────────────────────────────
+document.getElementById('searchInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') findScripture();
+});
+
+// Add keyboard support to hint tags
+document.querySelectorAll('.hint-tag').forEach(tag => {
+  tag.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      this.click();
+    }
+  });
+});
+
+// Add keyboard support to feeling cards
+document.querySelectorAll('.feeling-card').forEach(card => {
+  card.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      this.click();
+    }
+  });
+});
+
+function submitPrayer(e) {
+  e.preventDefault();
+  const form = e.target;
+  form.style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+
+  // Reset form after 3 seconds
+  setTimeout(() => {
+    form.reset();
+    form.style.display = 'flex';
+    document.getElementById('formSuccess').style.display = 'none';
+  }, 3000);
+}
+
+// ── INTERSECTION OBSERVER FOR REVEAL ANIMATIONS ─────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(el => {
+    if (el.isIntersecting) {
+      el.target.classList.add('in-view');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Initialize
+setDailyVerse();
+</script>
+</body>
+</html>
